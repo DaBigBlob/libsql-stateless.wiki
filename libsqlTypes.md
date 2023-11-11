@@ -261,6 +261,15 @@ Types of values returned by the server. You are responsible for processing them 
     { type: "text", value: string } |
     { type: "blob", base64: string };
 ```
+The type of the value depends on the `type` field:
+
+- `null`: the SQL NULL value.
+- `integer`: a 64-bit signed integer. In JSON, the `value` is a string to avoid
+  losing precision, because some JSON implementations treat all numbers as
+  64-bit floats.
+- `float`: a 64-bit float.
+- `text`: a UTF-8 string.
+- `blob`: a binary blob with. In JSON, the value is base64-encoded.
 ---
 <br><br>
 
@@ -322,6 +331,7 @@ The data returned by the server on execution of a batch of SQL statement.
 <br><br>
 
 ## libsqlSQLColumnElm
+An element of the returned column array.
 ### Structure
 ```ts
 {
