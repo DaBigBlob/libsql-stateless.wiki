@@ -48,6 +48,8 @@ if (res.isOk) {
     //...
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -60,6 +62,8 @@ The connection config to your libsql-server (DB)
     authToken?: string
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -71,6 +75,8 @@ The connection config to your libsql-server (DB)
     requests: Array<libsqlCloseStreamReq|libsqlExecuteStreamReq|libsqlBatchStreamReq>
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -83,6 +89,8 @@ The connection config to your libsql-server (DB)
     results: Array<libsqlStreamResOk|libsqlStreamResErr>
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -94,6 +102,8 @@ string |
     error: string
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -104,6 +114,8 @@ string |
     type: "close",
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -115,6 +127,8 @@ string |
     stmt: libsqlSQLStatement
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -128,6 +142,8 @@ string |
     }
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -139,6 +155,8 @@ string |
     response:  libsqlCloseStreamResOk|libsqlExecuteStreamResOk|libsqlBatchStreamResOk
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -150,6 +168,8 @@ string |
     error: libsqlStreamResErrData
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -166,6 +186,8 @@ string |
     want_rows?: boolean,
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -177,6 +199,8 @@ string |
     stmt: libsqlSQLStatement,
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -187,6 +211,8 @@ string |
     type: "close",
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -198,6 +224,8 @@ string |
     result: libsqlStatementResOkData
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -209,6 +237,8 @@ string |
     result: libsqlBatchStreamResOkData,
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -220,6 +250,8 @@ string |
     code?: string | null
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -232,6 +264,8 @@ string |
     { type: "text", value: string } |
     { type: "blob", base64: string };
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -245,6 +279,8 @@ string |
     { type: "or", conds: Array<libsqlBatchReqStepExecCond> } |
     { type: "is_autocommit" };
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -258,6 +294,8 @@ string |
     last_insert_rowid: string | null
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -269,6 +307,8 @@ string |
     step_errors: Array<libsqlStreamResErrData | null>
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
 
@@ -280,5 +320,7 @@ string |
     decltype: string | null
 }
 ```
+**Reference:** sss
+
 ---
 <br><br>
