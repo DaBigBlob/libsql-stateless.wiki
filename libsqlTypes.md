@@ -48,6 +48,8 @@ if (res.isOk) {
     //...
 }
 ```
+---
+<br><br>
 
 ## libsqlConfig
 The connection config to your libsql-server (DB)
@@ -58,6 +60,8 @@ The connection config to your libsql-server (DB)
     authToken?: string
 }
 ```
+---
+<br><br>
 
 ## libsqlPipelineReq
 ### Structure
@@ -67,6 +71,8 @@ The connection config to your libsql-server (DB)
     requests: Array<libsqlCloseStreamReq|libsqlExecuteStreamReq|libsqlBatchStreamReq>
 }
 ```
+---
+<br><br>
 
 ## libsqlPipelineResOk
 ### Structure
@@ -77,6 +83,8 @@ The connection config to your libsql-server (DB)
     results: Array<libsqlStreamResOk|libsqlStreamResErr>
 }
 ```
+---
+<br><br>
 
 ## libsqlPipelineResErr
 ### Structure
@@ -86,6 +94,8 @@ string |
     error: string
 }
 ```
+---
+<br><br>
 
 ## libsqlCloseStreamReq
 ### Structure
@@ -94,6 +104,8 @@ string |
     type: "close",
 }
 ```
+---
+<br><br>
 
 ## libsqlExecuteStreamReq
 ### Structure
@@ -103,6 +115,8 @@ string |
     stmt: libsqlSQLStatement
 }
 ```
+---
+<br><br>
 
 ## libsqlBatchStreamReq
 ### Structure
@@ -114,6 +128,8 @@ string |
     }
 }
 ```
+---
+<br><br>
 
 ## libsqlStreamResOk
 ### Structure
@@ -123,6 +139,8 @@ string |
     response:  libsqlCloseStreamResOk|libsqlExecuteStreamResOk|libsqlBatchStreamResOk
 }
 ```
+---
+<br><br>
 
 ## libsqlStreamResErr
 ### Structure
@@ -132,6 +150,8 @@ string |
     error: libsqlStreamResErrData
 }
 ```
+---
+<br><br>
 
 ## libsqlSQLStatement
 ### Structure
@@ -146,6 +166,8 @@ string |
     want_rows?: boolean,
 }
 ```
+---
+<br><br>
 
 ## libsqlBatchReqStep
 ### Structure
@@ -155,6 +177,8 @@ string |
     stmt: libsqlSQLStatement,
 }
 ```
+---
+<br><br>
 
 ## libsqlCloseStreamResOk
 ### Structure
@@ -163,6 +187,8 @@ string |
     type: "close",
 }
 ```
+---
+<br><br>
 
 ## libsqlExecuteStreamResOk
 ### Structure
@@ -172,6 +198,8 @@ string |
     result: libsqlStatementResOkData
 }
 ```
+---
+<br><br>
 
 ## libsqlBatchStreamResOk
 ### Structure
@@ -181,6 +209,8 @@ string |
     result: libsqlBatchStreamResOkData,
 }
 ```
+---
+<br><br>
 
 ## libsqlStreamResErrData
 ### Structure
@@ -190,6 +220,8 @@ string |
     code?: string | null
 }
 ```
+---
+<br><br>
 
 ## libsqlSQLValue
 ### Structure
@@ -200,6 +232,8 @@ string |
     { type: "text", value: string } |
     { type: "blob", base64: string };
 ```
+---
+<br><br>
 
 ## libsqlBatchReqStepExecCond
 ### Structure
@@ -211,6 +245,8 @@ string |
     { type: "or", conds: Array<libsqlBatchReqStepExecCond> } |
     { type: "is_autocommit" };
 ```
+---
+<br><br>
 
 ## libsqlStatementResOkData
 ### Structure
@@ -222,6 +258,8 @@ string |
     last_insert_rowid: string | null
 }
 ```
+---
+<br><br>
 
 ## libsqlBatchStreamResOkData
 ### Structure
@@ -231,6 +269,8 @@ string |
     step_errors: Array<libsqlStreamResErrData | null>
 }
 ```
+---
+<br><br>
 
 ## libsqlSQLColumn
 ### Structure
@@ -240,3 +280,5 @@ string |
     decltype: string | null
 }
 ```
+---
+<br><br>
