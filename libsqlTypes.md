@@ -15,7 +15,7 @@ or:
     err: R
 }
 ```
-For example, the function `await libsqlExecute(conf: libsqlConfig, stmt: libsqlSQLStatement)` returns `libsqlResult<libsqlStatementResOkData, libsqlStreamResErrData|libsqlPipelineResErr>`, which is either:
+For example, the function `await`[`libsqlExecute`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlExecute) returns `libsqlResult<libsqlStatementResOkData, libsqlStreamResErrData|libsqlPipelineResErr>`, which is either:
 ```ts
 {
     isOk: true,
