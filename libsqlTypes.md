@@ -48,7 +48,7 @@ if (res.isOk) {
     //...
 }
 ```
-**Reference:** [`libsqlStatementResOkData`](#libsqlStatementResOkData), [`libsqlStreamResErrData`](#libsqlStreamResErrData), [`libsqlPipelineResErr`](#libsqlPipelineResErr)
+**Reference:** [`libsqlExecute`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlExecute), [`libsqlStatementResOkData`](#libsqlStatementResOkData), [`libsqlStreamResErrData`](#libsqlStreamResErrData), [`libsqlPipelineResErr`](#libsqlPipelineResErr)
 
 ---
 <br><br>
@@ -93,6 +93,7 @@ The connection config to your libsql-server (DB)
 <br><br>
 
 ## libsqlPipelineResErr
+Returned when something went seriously wrong with the server.
 ### Structure
 ```ts
 string | 
@@ -168,6 +169,7 @@ string |
 <br><br>
 
 ## libsqlSQLStatement
+An SQL statement, formatted for the server.
 ### Structure
 ```ts
 {
@@ -186,6 +188,7 @@ string |
 <br><br>
 
 ## libsqlBatchReqStep
+A step in a batch request.
 ### Structure
 ```ts
 {
@@ -193,6 +196,7 @@ string |
     stmt: libsqlSQLStatement,
 }
 ```
+A batch step is executed only when `condition` is either `null` or evaluates to `true`.
 **Reference:** [`libsqlBatchReqStepExecCond`](#libsqlBatchReqStepExecCond), [`libsqlSQLStatement`](#libsqlSQLStatement)
 
 ---
@@ -235,6 +239,7 @@ string |
 <br><br>
 
 ## libsqlStreamResErrData
+Returned when something went wrong with the server.
 ### Structure
 ```ts
 {
@@ -246,6 +251,7 @@ string |
 <br><br>
 
 ## libsqlSQLValue
+Types of values returned by the server. You are responsible for processing them appropriately. Or you could use [`libsql-stateless-easy`](https://github.com/DaBigBlob/libsql-stateless-easy) instead of this library.
 ### Structure
 ```ts
     { type: "null" } |
@@ -258,6 +264,7 @@ string |
 <br><br>
 
 ## libsqlBatchReqStepExecCond
+Each of these evaluates to either `true` or `false`.
 ### Structure
 ```ts
     { type: "ok", step: number } | //uint32: 0-based index in the steps array
@@ -267,12 +274,24 @@ string |
     { type: "or", conds: Array<libsqlBatchReqStepExecCond> } |
     { type: "is_autocommit" };
 ```
+- `ok` evaluates to true if the `step` (referenced by its 0-based index) was
+executed successfully. If the statement was skipped, this condition evaluates to
+false.
+- `error` evaluates to true if the `step` (referenced by its 0-based index) has
+produced an error. If the statement was skipped, this condition evaluates to
+false.
+- `not` evaluates `cond` and returns the logical negative.
+- `and` evaluates `conds` and returns the logical conjunction of them.
+- `or` evaluates `conds` and returns the logical disjunction of them.
+- `is_autocommit` evaluates to true if the stream is currently in the autocommit
+  state (not inside an explicit transaction)
 **Reference:** [`libsqlBatchReqStepExecCond`](#libsqlBatchReqStepExecCond)
 
 ---
 <br><br>
 
 ## libsqlStatementResOkData
+The data returned by the server on execution of an SQL statement.
 ### Structure
 ```ts
 {
@@ -288,6 +307,7 @@ string |
 <br><br>
 
 ## libsqlBatchStreamResOkData
+The data returned by the server on execution of a batch of SQL statement.
 ### Structure
 ```ts
 {
