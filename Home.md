@@ -1,5 +1,5 @@
 
-`libsql-stateless` provides the following:
+The `libsql-stateless` library provides the following:
 ### Functions described in
 1. [`libsqlExecute`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlExecute)
 2. [`libsqlBatch`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlBatch)
