@@ -197,8 +197,9 @@ A step in a batch request.
     stmt: libsqlSQLStatement,
 }
 ```
-A batch step is executed only when `condition` is either `null` or evaluates to `true`.
 **Reference:** [`libsqlBatchReqStepExecCond`](#libsqlBatchReqStepExecCond), [`libsqlSQLStatement`](#libsqlSQLStatement)
+
+A batch step is executed only when `condition` is either `null` or evaluates to `true`.
 
 ---
 <br><br>
@@ -292,6 +293,8 @@ Each of these evaluates to either `true` or `false`.
     { type: "or", conds: Array<libsqlBatchReqStepExecCond> } |
     { type: "is_autocommit" };
 ```
+**Reference:** [`libsqlBatchReqStepExecCond`](#libsqlBatchReqStepExecCond)
+
 - `ok` evaluates to true if the `step` (referenced by its 0-based index) was
 executed successfully. If the statement was skipped, this condition evaluates to
 false.
@@ -303,7 +306,6 @@ false.
 - `or` evaluates `conds` and returns the logical disjunction of them.
 - `is_autocommit` evaluates to true if the stream is currently in the autocommit
   state (not inside an explicit transaction)
-**Reference:** [`libsqlBatchReqStepExecCond`](#libsqlBatchReqStepExecCond)
 
 ---
 <br><br>
