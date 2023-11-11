@@ -66,4 +66,11 @@ const res = await libsqlBatch(conf, [
 const res = await libsqlBatch(conf, [
     {stmt: {sql: "SELECT * FROM mad_cats;"}, condition: { "type": "is_autocommit" }}
 ]);
+
+
+if (res.isOk) {
+    console.log(res.val.step_results);
+    console.log(res.val.step_results[0].rows);
+    console.log(res.val.step_results[0].rows[0]);
+}
 ```

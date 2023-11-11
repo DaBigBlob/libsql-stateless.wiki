@@ -18,7 +18,7 @@ Promise<libsqlResult<libsqlStatementResOkData, libsqlStreamResErrData|libsqlPipe
 ```ts
 import { libsqlExecute } from "libsql-stateless";
 //or
-const { libsqlExecute } = require("libsql-stateless"); //for cjs
+const { libsqlExecute } = require("libsql-stateless");
 
 const res = await libsqlExecute(conf, {sql: "SELECT * FROM mad_cats;"});
 //or
@@ -62,4 +62,10 @@ const res = await libsqlExecute(conf, {
         }
     ]
 });
+
+
+if (res.isOk) {
+    console.log(res.val.rows);
+    console.log(res.val.rows[0]);
+}
 ```
