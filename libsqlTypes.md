@@ -3,12 +3,55 @@
 # libsqlTypes
 
 ## libsqlResult
-**Defination**
+Every function in this library returns a `libsqlResult<T, R>` type.
+
+`libsqlResult<T, R>` is either:
 ```ts
-type libsqlResult<T, E> = { isOk: true, val: T}|{ isOk: false, err: E};
+{
+    isOk: true,
+    val: T
+}
 ```
+or:
+```ts
+{
+    isOk: false,
+    err: R
+}
+```
+For example, the function `await libsqlExecute(conf: libsqlConfig, stmt: libsqlSQLStatement)` returns `libsqlResult<libsqlStatementResOkData, libsqlStreamResErrData|libsqlPipelineResErr>`, which is either:
+```ts
+{
+    isOk: true,
+    val: libsqlStatementResOkData
+}
+```
+or:
+```ts
+{
+    isOk: false,
+    err: libsqlStreamResErrData|libsqlPipelineResErr
+}
+```
+### Benefits of Result Type
+- No need of ugly try { } catch { }.
+- Elegant error handling:
+```ts
+//you can do something like
+const res = await libsqlExecute(conf, {sql: "SELECT * FROM mad_cats;"});
 
-
+if (res.isOk) {
+    //now res.val is guaranteed by typescript [js users, sorry]
+    console.log(res.val.rows); //the rows returned
+    console.log(res.val.affected_row_count) //affected rows
+    //...
+} else {
+    //now res.err is guaranteed by typescript
+    console.log(res.err.message); //error message
+    doSomething(res.err.code) //do something with the error code
+    //...
+}
+```
 
 
 
