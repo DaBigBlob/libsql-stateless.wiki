@@ -48,7 +48,7 @@ if (res.isOk) {
     //...
 }
 ```
-**Reference:** sss
+**Reference:** [`libsqlStatementResOkData`](#libsqlStatementResOkData), [`libsqlStreamResErrData`](#libsqlStreamResErrData), [`libsqlPipelineResErr`](#libsqlPipelineResErr)
 
 ---
 <br><br>
@@ -62,7 +62,7 @@ The connection config to your libsql-server (DB)
     authToken?: string
 }
 ```
-**Reference:** sss
+**Reference:** [``](#)
 
 ---
 <br><br>
@@ -75,7 +75,7 @@ The connection config to your libsql-server (DB)
     requests: Array<libsqlCloseStreamReq|libsqlExecuteStreamReq|libsqlBatchStreamReq>
 }
 ```
-**Reference:** sss
+**Reference:** [`libsqlCloseStreamReq`](#libsqlCloseStreamReq), [`libsqlExecuteStreamReq`](#libsqlExecuteStreamReq), [`libsqlBatchStreamReq`](#libsqlBatchStreamReq)
 
 ---
 <br><br>
