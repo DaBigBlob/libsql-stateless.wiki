@@ -8,6 +8,10 @@ async function libsqlBatch(conf: libsqlConfig, batch_steps: Array<libsqlBatchReq
 - `batch_steps` of type `Array<`[`libsqlBatchReqStep`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlBatchReqStep)`>`
 
 ### Returns
+#### Type
+```ts
+Promise<libsqlResult<libsqlBatchStreamResOkData, libsqlStreamResErrData|libsqlPipelineResErr>>
+```
 **Reference:** [`libsqlResult`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlResult), [`libsqlBatchStreamResOkData`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlBatchStreamResOkData), [`libsqlStreamResErrData`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlStreamResErrData), [`libsqlPipelineResErr`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlPipelineResErr)
 
 ### Examples
