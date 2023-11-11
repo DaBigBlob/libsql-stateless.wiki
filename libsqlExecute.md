@@ -1,3 +1,6 @@
+This function executes exactly one (1) SQL query.
+
+
 ### Definition
 ```ts
 async function libsqlExecute(conf: libsqlConfig, stmt: libsqlSQLStatement): Promise<libsqlResult<libsqlStatementResOkData, libsqlStreamResErrData|libsqlPipelineResErr>>
