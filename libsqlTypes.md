@@ -1,5 +1,3 @@
-# libsqlTypes
-
 ## libsqlResult
 Every function in this library returns a `libsqlResult<T, R>` type.
 
