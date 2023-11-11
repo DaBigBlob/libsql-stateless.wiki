@@ -1,4 +1,4 @@
-### Structure
+### Definition
 ```ts
 async function libsqlBatch(conf: libsqlConfig, batch_steps: Array<libsqlBatchReqStep>): Promise<libsqlResult<libsqlBatchStreamResOkData, libsqlStreamResErrData|libsqlPipelineResErr>>
 ```

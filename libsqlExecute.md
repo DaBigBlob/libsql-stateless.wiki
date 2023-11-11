@@ -1,4 +1,4 @@
-### Structure
+### Definition
 ```ts
 async function libsqlExecute(conf: libsqlConfig, stmt: libsqlSQLStatement): Promise<libsqlResult<libsqlStatementResOkData, libsqlStreamResErrData|libsqlPipelineResErr>>
 ```
