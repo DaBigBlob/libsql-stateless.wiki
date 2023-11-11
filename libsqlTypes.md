@@ -41,10 +41,11 @@ if (res.isOk) {
     console.log(res.val.rows); //the rows returned
     console.log(res.val.affected_row_count) //affected rows
     //...
-} else {
+} else { //you might not even use this `else` clause if just wanna get the Ok result
     //now res.err is guaranteed by typescript
     console.log(res.err.message); //error message
     doSomething(res.err.code) //do something with the error code
+    console.error(JSON.stringify(res.err)) //print out whatever error is received
     //...
 }
 ```
@@ -295,13 +296,13 @@ The data returned by the server on execution of an SQL statement.
 ### Structure
 ```ts
 {
-    cols: Array<libsqlSQLColumn>,
+    cols: Array<libsqlSQLColumnElm>,
     rows: Array<Array<libsqlSQLValue>>,
     affected_row_count: number, //uint32
     last_insert_rowid: string | null
 }
 ```
-**Reference:** [`libsqlSQLColumn`](#libsqlSQLColumn), [`libsqlSQLValue`](#libsqlSQLValue)
+**Reference:** [`libsqlSQLColumnElm`](#libsqlSQLColumnElm), [`libsqlSQLValue`](#libsqlSQLValue)
 
 ---
 <br><br>
@@ -320,7 +321,7 @@ The data returned by the server on execution of a batch of SQL statement.
 ---
 <br><br>
 
-## libsqlSQLColumn
+## libsqlSQLColumnElm
 ### Structure
 ```ts
 {
