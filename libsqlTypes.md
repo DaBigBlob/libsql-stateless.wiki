@@ -49,61 +49,94 @@ if (res.isOk) {
 }
 ```
 
-
-
-
+## libsqlConfig
+The connection config to your libsql-server (DB)
+### Structure
 ```ts
-//#####################################################################################################################################################################################
-//### Config Type
-export type libsqlConfig = {
+{
     db_url: string,
     authToken?: string
 }
+```
 
-//### Hrana Types
-//url: https://github.com/tursodatabase/libsql/blob/main/libsql-server/docs/HRANA_3_SPEC.md#hrana-over-http
-//## Pipeline Intractions ======================================================
-export type libsqlPipelineReq = {
+## libsqlPipelineReq
+### Structure
+```ts
+{
     baton: string | null,
     requests: Array<libsqlCloseStreamReq|libsqlExecuteStreamReq|libsqlBatchStreamReq>
 }
-export type libsqlPipelineResOk = {
+```
+
+## libsqlPipelineResOk
+### Structure
+```ts
+{
     baton: string | null,
     base_url: string | null,
     results: Array<libsqlStreamResOk|libsqlStreamResErr>
 }
-export type libsqlPipelineResErr = string|{
+```
+
+## libsqlPipelineResErr
+### Structure
+```ts
+string | 
+{
     error: string
 }
+```
 
-//## StreamReqKind =============================================================
-export type libsqlCloseStreamReq = {
+## libsqlCloseStreamReq
+### Structure
+```ts
+{
     type: "close",
 }
-export type libsqlExecuteStreamReq = {
+```
+
+## libsqlExecuteStreamReq
+### Structure
+```ts
+{
     type: "execute",
     stmt: libsqlSQLStatement
 }
-export type libsqlBatchStreamReq = {
+```
+
+## libsqlBatchStreamReq
+### Structure
+```ts
+{
     type: "batch",
     batch: {
         steps: Array<libsqlBatchReqStep>,
     }
 }
-//other types are not dealt with in this lib
+```
 
-//## StreamResKind =============================================================
-export type libsqlStreamResOk = {
+## libsqlStreamResOk
+### Structure
+```ts
+{
     type: "ok",
     response:  libsqlCloseStreamResOk|libsqlExecuteStreamResOk|libsqlBatchStreamResOk
 }
-export type libsqlStreamResErr = {
+```
+
+## libsqlStreamResErr
+### Structure
+```ts
+{
     type: "error",
     error: libsqlStreamResErrData
 }
+```
 
-//## SQLStatement ==============================================================
-export type libsqlSQLStatement = {
+## libsqlSQLStatement
+### Structure
+```ts
+{
     sql: string,
     args?: Array<libsqlSQLValue>,
     named_args?: Array<{
@@ -112,66 +145,97 @@ export type libsqlSQLStatement = {
     }>,
     want_rows?: boolean,
 }
+```
 
-//## BatchReqSteps =============================================================
-export type libsqlBatchReqStep = {
+## libsqlBatchReqStep
+### Structure
+```ts
+{
     condition?: libsqlBatchReqStepExecCond | null,
     stmt: libsqlSQLStatement,
 }
+```
 
-//## Stream Res Ok Kinds =======================================================
-export type libsqlCloseStreamResOk = {
+## libsqlCloseStreamResOk
+### Structure
+```ts
+{
     type: "close",
 }
-export type libsqlExecuteStreamResOk = {
+```
+
+## libsqlExecuteStreamResOk
+### Structure
+```ts
+{
     type: "execute",
     result: libsqlStatementResOkData
 }
-export type libsqlBatchStreamResOk = {
+```
+
+## libsqlBatchStreamResOk
+### Structure
+```ts
+{
     type: "batch",
     result: libsqlBatchStreamResOkData,
 }
-//other types are not dealt with in this lib
+```
 
-//## StreamResErrData ==========================================================
-export type libsqlStreamResErrData = {
+## libsqlStreamResErrData
+### Structure
+```ts
+{
     message: string,
     code?: string | null
 }
+```
 
-//## SQLValues =================================================================
-export type libsqlSQLValue = 
+## libsqlSQLValue
+### Structure
+```ts
     { type: "null" } |
     { type: "integer", value: string } |
     { type: "float", value: number } |
     { type: "text", value: string } |
     { type: "blob", base64: string };
+```
 
-//## BatchReqStepExecCond ======================================================
-export type libsqlBatchReqStepExecCond = 
+## libsqlBatchReqStepExecCond
+### Structure
+```ts
     { type: "ok", step: number } | //uint32: 0-based index in the steps array
     { type: "error", step: number } | //uint32: 0-based index in the steps array
     { type: "not", cond: libsqlBatchReqStepExecCond } |
     { type: "and", conds: Array<libsqlBatchReqStepExecCond> } |
     { type: "or", conds: Array<libsqlBatchReqStepExecCond> } |
     { type: "is_autocommit" };
+```
 
-//## StatementResOkData ========================================================
-export type libsqlStatementResOkData = {
+## libsqlStatementResOkData
+### Structure
+```ts
+{
     cols: Array<libsqlSQLColumn>,
     rows: Array<Array<libsqlSQLValue>>,
     affected_row_count: number, //uint32
     last_insert_rowid: string | null
 }
+```
 
-//## BatchStreamResOkData ======================================================
-export type libsqlBatchStreamResOkData = {
+## libsqlBatchStreamResOkData
+### Structure
+```ts
+{
     step_results: Array<libsqlStatementResOkData | null>,
     step_errors: Array<libsqlStreamResErrData | null>
 }
+```
 
-//## SQLColumn =================================================================
-export type libsqlSQLColumn = {
+## libsqlSQLColumn
+### Structure
+```ts
+{
     name: string | null,
     decltype: string | null
 }
