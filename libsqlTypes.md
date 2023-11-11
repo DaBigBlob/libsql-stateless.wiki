@@ -248,6 +248,14 @@ Returned when something went wrong with the server.
     code?: string | null
 }
 ```
+Errors can be returned by the server in many places in the protocol, and they
+are always represented with the `libsqlStreamResErrData` structure. The `message` field contains
+an English human-readable description of the error. The `code` contains a
+machine-readable error code.
+
+At this moment, the error codes are not yet stabilized and depend on the server
+implementation.
+
 ---
 <br><br>
 
