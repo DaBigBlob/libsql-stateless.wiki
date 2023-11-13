@@ -3,7 +3,7 @@ This function executes SQL queries in a batch.
 
 ### Definition
 ```ts
-async function libsqlBatch(conf: libsqlConfig, batch_steps: Array<libsqlBatchReqStep>): Promise<libsqlResult<libsqlBatchStreamResOkData, libsqlStreamResErrData|libsqlPipelineResErr>>
+async function libsqlBatch(conf: libsqlConfig, batch_steps: Array<libsqlBatchReqStep>): Promise<libsqlResult<libsqlBatchStreamResOkData, libsqlError>>
 ```
 
 ### Arguments
@@ -13,9 +13,9 @@ async function libsqlBatch(conf: libsqlConfig, batch_steps: Array<libsqlBatchReq
 ### Returns
 #### Type
 ```ts
-Promise<libsqlResult<libsqlBatchStreamResOkData, libsqlStreamResErrData|libsqlPipelineResErr>>
+Promise<libsqlResult<libsqlBatchStreamResOkData, libsqlError>>
 ```
-**Reference:** [`libsqlResult`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlResult), [`libsqlBatchStreamResOkData`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlBatchStreamResOkData), [`libsqlStreamResErrData`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlStreamResErrData), [`libsqlPipelineResErr`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlPipelineResErr)
+**Reference:** [`libsqlResult`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlResult), [`libsqlBatchStreamResOkData`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlBatchStreamResOkData), [`libsqlError`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlError)
 
 ### Examples
 ```ts

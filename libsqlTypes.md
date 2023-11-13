@@ -66,6 +66,24 @@ The connection config to your libsql-server (DB)
 ---
 <br><br>
 
+## libsqlError
+The final wrapper for error in this library for what is returned by server.
+### Structure
+```ts
+{
+    kind: "libsqlPipelineResErr"|"libsqlStreamResErrData",
+    error_data: libsqlStreamResErrData|{
+        server_message: libsqlPipelineResErr
+        http_status_code: number,
+        http_status_text: string
+    }
+}
+```
+**Reference:** [`libsqlStreamResErrData`](#libsqlStreamResErrData), [`libsqlPipelineResErr`](#libsqlPipelineResErr)
+
+---
+<br><br>
+
 ## libsqlPipelineReq
 ### Structure
 ```ts

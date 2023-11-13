@@ -3,7 +3,7 @@ This function executes exactly one (1) SQL query.
 
 ### Definition
 ```ts
-async function libsqlExecute(conf: libsqlConfig, stmt: libsqlSQLStatement): Promise<libsqlResult<libsqlStatementResOkData, libsqlStreamResErrData|libsqlPipelineResErr>>
+async function libsqlExecute(conf: libsqlConfig, stmt: libsqlSQLStatement): Promise<libsqlResult<libsqlStatementResOkData, libsqlError>>
 ```
 
 ### Arguments
@@ -13,9 +13,9 @@ async function libsqlExecute(conf: libsqlConfig, stmt: libsqlSQLStatement): Prom
 ### Returns
 #### Type
 ```ts
-Promise<libsqlResult<libsqlStatementResOkData, libsqlStreamResErrData|libsqlPipelineResErr>>
+Promise<libsqlResult<libsqlStatementResOkData, libsqlError>>
 ```
-**Reference:** [`libsqlResult`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlResult), [`libsqlStatementResOkData`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlStatementResOkData), [`libsqlStreamResErrData`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlStreamResErrData), [`libsqlPipelineResErr`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlPipelineResErr)
+**Reference:** [`libsqlResult`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlResult), [`libsqlStatementResOkData`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlStatementResOkData), [`libsqlError`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlTypes#libsqlError)
 
 ### Examples
 ```ts
