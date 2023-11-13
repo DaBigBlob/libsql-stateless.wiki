@@ -71,15 +71,18 @@ The final wrapper for error in this library for what is returned by server.
 ### Structure
 ```ts
 {
-    kind: "libsqlPipelineResErr"|"libsqlStreamResErrData",
-    error_data: libsqlStreamResErrData|{
-        server_message: libsqlPipelineResErr
+    kind: "LIBSQL_SERVER_ERROR",
+    error_data: {
+        server_message: string
         http_status_code: number,
         http_status_text: string
     }
+}|{
+    kind: "LIBSQL_RESPONSE_ERROR",
+    error_data: libsqlStreamResErrData
 }
 ```
-**Reference:** [`libsqlStreamResErrData`](#libsqlStreamResErrData), [`libsqlPipelineResErr`](#libsqlPipelineResErr)
+**Reference:** [`libsqlStreamResErrData`](#libsqlStreamResErrData)
 
 ---
 <br><br>
@@ -97,7 +100,7 @@ The final wrapper for error in this library for what is returned by server.
 ---
 <br><br>
 
-## libsqlPipelineResOk
+## libsqlPipelineRes
 ### Structure
 ```ts
 {
@@ -108,18 +111,6 @@ The final wrapper for error in this library for what is returned by server.
 ```
 **Reference:** [`libsqlStreamResOk`](#libsqlStreamResOk), [`libsqlStreamResErr`](#libsqlStreamResErr)
 
----
-<br><br>
-
-## libsqlPipelineResErr
-Returned when something went seriously wrong with the server.
-### Structure
-```ts
-string | 
-{
-    error: string
-}
-```
 ---
 <br><br>
 
