@@ -15,7 +15,7 @@ or:
     err: R
 }
 ```
-For example, the function `await`[`libsqlExecute`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlExecute) returns `libsqlResult<libsqlStatementResOkData, libsqlStreamResErrData|libsqlPipelineResErr>`, which is either:
+For example, the function `await`[`libsqlExecute`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlExecute) returns `libsqlResult<libsqlStatementResOkData, libsqlError>`, which is either:
 ```ts
 {
     isOk: true,
@@ -26,7 +26,7 @@ or:
 ```ts
 {
     isOk: false,
-    err: libsqlStreamResErrData|libsqlPipelineResErr
+    err: libsqlError
 }
 ```
 ### Benefits of Result Type
@@ -43,13 +43,13 @@ if (res.isOk) {
     //...
 } else { //you might not even use this `else` clause if just wanna get the Ok result
     //now res.err is guaranteed by typescript
-    console.log(res.err.message); //error message
-    doSomething(res.err.code) //do something with the error code
+    if (res.err.kind==="LIBSQL_SERVER_ERROR") console.log(res.err.server_message); //error encountered by server
+    if (res.err.kind==="LIBSQL_RESPONSE_ERROR") doSomething(res.err.data.code) //do something with the error code
     console.error(JSON.stringify(res.err)) //print out whatever error is received
     //...
 }
 ```
-**Reference:** [`libsqlExecute`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlExecute), [`libsqlStatementResOkData`](#libsqlStatementResOkData), [`libsqlStreamResErrData`](#libsqlStreamResErrData), [`libsqlPipelineResErr`](#libsqlPipelineResErr)
+**Reference:** [`libsqlExecute`](https://github.com/DaBigBlob/libsql-stateless/wiki/libsqlExecute), [`libsqlStatementResOkData`](#libsqlStatementResOkData), [`libsqlError`](#libsqlError)
 
 ---
 <br><br>
@@ -72,14 +72,11 @@ The final wrapper for error in this library for what is returned by server.
 ```ts
 {
     kind: "LIBSQL_SERVER_ERROR",
-    error_data: {
-        server_message: string
-        http_status_code: number,
-        http_status_text: string
-    }
+    server_message: string|null,
+    http_status_code: number
 }|{
     kind: "LIBSQL_RESPONSE_ERROR",
-    error_data: libsqlStreamResErrData
+    data: libsqlStreamResErrData
 }
 ```
 **Reference:** [`libsqlStreamResErrData`](#libsqlStreamResErrData)
